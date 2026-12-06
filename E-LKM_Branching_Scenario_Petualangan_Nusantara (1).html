@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petualangan Bahari — E-LKM IPAS Kelas V</title>
+<style>
+:root{--navy:#163b63;--blue:#168aad;--aqua:#52c7d8;--coral:#ff8066;--yellow:#ffd166;--pink:#ffb5c8;--mint:#b8f2df;--paper:#fffdf8;--ink:#20364d;--muted:#63788b;--line:#dce9ef;--shadow:0 12px 30px #17496813}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f1faff;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+header{position:relative;overflow:hidden;color:white;padding:30px 16px 48px;background:linear-gradient(135deg,#145b83,#16a6b2 55%,#77d7c4)}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:#ffffff12;animation:float 8s ease-in-out infinite}header:before{width:260px;height:260px;right:-65px;top:-115px}header:after{width:150px;height:150px;left:-60px;bottom:-90px;animation-delay:-3s}
+.wrap{width:min(100% - 30px,980px);margin:auto;position:relative}.eyebrow{font-size:.78rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.03;margin:12px 0 10px;max-width:750px;text-shadow:0 3px 0 #14557530}
+.hero-desc{max-width:660px;font-size:1.05rem;color:#eaffff}.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.chip{padding:8px 13px;border-radius:30px;background:#ffffff24;border:1px solid #ffffff65;font-weight:750;font-size:.85rem}
+.hero-scene{display:flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(2rem,6vw,3.6rem);margin:14px 0 0}.floaty{display:inline-block;animation:bob 3s ease-in-out infinite}.floaty:nth-child(2){animation-delay:.4s}.floaty:nth-child(3){animation-delay:.8s}.floaty:nth-child(4){animation-delay:1.2s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-13px) rotate(4deg)}}@keyframes float{50%{transform:translateY(22px) translateX(-12px)}}@keyframes wiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}@keyframes pop{0%{transform:scale(.85);opacity:.3}100%{transform:scale(1);opacity:1}}@keyframes swim{0%{transform:translateX(-8px)}50%{transform:translateX(8px)}100%{transform:translateX(-8px)}}
+main{padding:24px 0 60px}.card{background:white;border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 17px;box-shadow:var(--shadow)}
+h2{font-size:1.35rem;margin:0 0 10px;color:#16496d}h3{margin:0 0 8px;color:#16496d}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:.9rem;font-weight:800;margin-bottom:5px}input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid #cfe0e8;border-radius:12px;font:inherit;background:#fbfeff;color:var(--ink)}input:focus,select:focus,textarea:focus{outline:3px solid #52c7d844;border-color:var(--blue)}
+.btn{border:0;border-radius:14px;padding:12px 17px;background:var(--blue);color:white;font:inherit;font-weight:850;cursor:pointer;box-shadow:0 5px 0 #0c6680;transition:.15s}.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0c6680}.btn.secondary{background:#fff0bd;color:#75500a;box-shadow:0 5px 0 #e8c66c}.btn.ghost{background:#e8f8fb;color:#12617c;box-shadow:none;border:1px solid #c8edf2}.btn:disabled{opacity:.5;cursor:not-allowed}
+.notice{padding:13px 15px;background:#fff8df;border:1px solid #ffe5a2;border-radius:14px;color:#755718}.progress{height:10px;border-radius:20px;background:#e6f0f4;overflow:hidden}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#25b6ad,#ffd166);transition:width .4s}
+.story{background:linear-gradient(135deg,#e9fbff,#f2fff8);border:1px solid #c9edf0;border-radius:18px;padding:17px;position:relative;overflow:hidden}.story .mascot{font-size:2.8rem;float:left;margin:0 14px 8px 0;animation:bob 2.8s infinite}.bubble{background:white;border-radius:16px;padding:13px 15px;box-shadow:0 5px 15px #16496810}
+.choice{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid #dce9ef;background:#fff;border-radius:15px;padding:13px;margin:9px 0;font:inherit;color:var(--ink);cursor:pointer;transition:.18s}.choice:hover{border-color:#4bb9c8;background:#f2fcff;transform:translateX(3px)}.choice .letter{flex:none;width:30px;height:30px;border-radius:10px;background:#e7f8fb;color:#08758b;display:grid;place-items:center;font-weight:900}.choice.selected{border-color:#159c91;background:#eafff7}.choice:disabled{cursor:default}
+.feedback{padding:13px;border-radius:14px;margin-top:12px;animation:pop .25s ease}.good{background:#e7fff4;border:1px solid #a8e7ca}.try{background:#fff4e8;border:1px solid #ffd5a7}
+.route{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.route span{font-size:.82rem;padding:7px 10px;border-radius:20px;background:#eff6fa;color:#577083;font-weight:800}.route span.active{background:#d9f8ef;color:#087b60}
+.lesson{display:grid;grid-template-columns:72px 1fr;gap:13px;align-items:start;padding:14px;border-radius:16px;background:#f7fbff;margin:10px 0}.lesson .emoji{font-size:2.3rem;text-align:center}.lesson p{margin:4px 0}
+.kicker{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:#14879b;font-weight:900}.quiz-q{padding:15px;background:#f8fbff;border-radius:15px;margin:12px 0}.quiz-q p{font-weight:800;margin:0 0 8px}.small{font-size:.86rem}.certificate{border:7px double #e4b94f;background:#fffdf4;text-align:center;padding:26px;border-radius:15px}.certificate .seal{font-size:2.7rem}.certificate h2{font-family:Georgia,serif;color:#9b6b12;font-size:1.8rem}
+footer{text-align:center;color:#6b8292;padding:10px 16px 35px;font-size:.85rem}.hidden{display:none!important}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tag{display:inline-block;background:#e8f8fb;color:#08758b;border-radius:9px;padding:4px 8px;font-size:.78rem;font-weight:900}
+@media(max-width:640px){.grid,.two-col{grid-template-columns:1fr}.card{padding:16px;border-radius:18px}.wrap{width:min(100% - 22px,980px)}header{padding-top:25px}.lesson{grid-template-columns:54px 1fr}.hero-scene{gap:4px}}
+@media print{body{background:white}.no-print,header,main>.card:not(#certificateCard),footer{display:none!important}#certificateCard{display:block!important;border:0;box-shadow:none}.certificate{margin:30px auto;max-width:750px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">E-LKM Interaktif • IPAS Kelas V</div>
+<h1>Petualangan<br>Penjelajah Nusantara! 🌊</h1>
+<p class="hero-desc">Hai, Penjelajah! Kapal kecil kita akan berlayar menyusuri Indonesia. Siap memecahkan misteri laut, membantu warga pesisir, dan menjadi Pahlawan Bahari?</p>
+<div class="hero-chips"><span class="chip">🧭 Misi bercabang</span><span class="chip">🐠 Game edukasi</span><span class="chip">🏆 Sertifikat digital</span></div>
+<div class="hero-scene" aria-label="Ilustrasi laut"><span class="floaty">☀️</span><span class="floaty">⛵</span><span class="floaty">🐬</span><span class="floaty">🐢</span><span class="floaty">🪸</span></div>
+</div></header>
+<main class="wrap">
+<section class="card">
+<div class="kicker">Sebelum berlayar</div><h2>🪪 Kartu Identitas Penjelajah</h2>
+<p class="muted small">Isi identitasmu terlebih dahulu agar namamu muncul pada sertifikat.</p>
+<div class="grid">
+<div><label for="nama">Nama lengkap</label><input id="nama" placeholder="Tuliskan namamu"></div>
+<div><label for="kelas">Kelas</label><select id="kelas"><option value="">Pilih kelas</option><option>V-A</option><option>V-B</option><option>V-C</option><option>V</option></select></div>
+<div><label for="absen">Nomor absen</label><input id="absen" type="number" min="1" placeholder="Contoh: 12"></div>
+<div><label for="sekolah">Nama sekolah</label><input id="sekolah" placeholder="Nama sekolahmu"></div>
+</div><p id="identityMsg" class="small muted"></p><button class="btn" onclick="saveIdentity()">Simpan identitas ✨</button>
+</section>
+
+<section class="card">
+<div class="kicker">Peta perjalanan</div><h2>🗺️ Rute Misi Kita</h2>
+<div class="route" id="route"><span class="active">1. Dermaga</span><span>2. Pulau Pengetahuan</span><span>3. Teluk Nelayan</span><span>4. Pantai Bersih</span><span>5. Pos Akhir</span></div>
+<div class="progress"><span id="progressBar"></span></div><p class="small muted" id="progressText">0 dari 5 bagian selesai</p>
+<div class="notice">💡 <b>Petunjuk:</b> Bacalah cerita, pilih keputusanmu, lalu perhatikan akibatnya. Tidak perlu takut salah—setiap pilihan memberimu kesempatan belajar!</div>
+</section>
+
+<section class="card" id="opening">
+<div class="kicker">Babak pembuka • Panggilan dari Nusantara</div><h2>📣 Kapal “Si Cerdik” Memanggil!</h2>
+<div class="story"><div class="mascot">🦜</div><div class="bubble"><b>Halo! Aku Kiko si Kakatua Penjelajah.</b><br>Kapten! Kita mendapat pesan darurat dari Peta Nusantara. Banyak pulau di Indonesia terhubung oleh laut. Kita perlu memahami mengapa laut sangat penting bagi kehidupan masyarakat. Mau ikut berpetualang?</div><div style="clear:both"></div></div>
+<p>Indonesia memiliki ribuan pulau dan wilayah perairan yang luas. Laut bukan pemisah, tetapi juga penghubung antarpulau serta sumber kehidupan.</p>
+<button class="btn" onclick="go('mission1')">Ayo mulai petualangan! 🚢</button>
+</section>
+
+<section class="card hidden" id="mission1">
+<div class="kicker">Misi 1 • Pulau Pengetahuan</div><h2>🏝️ Mengapa Indonesia Disebut Negara Maritim?</h2>
+<div class="story"><div class="mascot">🦀</div><div class="bubble">Kiko menemukan dua papan petunjuk. Bantu Kiko memilih penjelasan yang paling tepat!</div><div style="clear:both"></div></div>
+<div class="lesson"><div class="emoji">🌏</div><div><b>Negara kepulauan</b><p>Indonesia terdiri atas banyak pulau yang dipisahkan sekaligus dihubungkan oleh perairan.</p></div></div>
+<div class="lesson"><div class="emoji">🌊</div><div><b>Negara maritim</b><p>Indonesia memiliki wilayah laut yang luas dan kehidupan masyarakatnya banyak berkaitan dengan laut, seperti perikanan, pelayaran, perdagangan, dan pariwisata.</p></div></div>
+<div class="bubble"><b>Pertanyaan Kiko:</b> Mengapa Indonesia disebut negara maritim?</div>
+<div id="m1choices">
+<button class="choice" onclick="branch(1,0)"><span class="letter">A</span><span>Karena seluruh wilayah Indonesia berupa daratan dan pegunungan.</span></button>
+<button class="choice" onclick="branch(1,1)"><span class="letter">B</span><span>Karena Indonesia memiliki wilayah laut luas dan banyak kegiatan masyarakat yang berhubungan dengan laut.</span></button>
+<button class="choice" onclick="branch(1,2)"><span class="letter">C</span><span>Karena semua penduduk Indonesia bekerja sebagai nelayan.</span></button>
+</div><div id="m1feedback"></div>
+</section>
+
+<section class="card hidden" id="mission2">
+<div class="kicker">Misi 2 • Teluk Nelayan</div><h2>🐟 Membantu Kampung Bahari</h2>
+<div class="story"><div class="mascot">🧑‍🌾</div><div class="bubble">Kapal merapat di Kampung Bahari. Bu Rani, seorang nelayan, bercerita bahwa ikan adalah sumber pangan dan mata pencarian keluarganya. Namun, hasil tangkapan mulai berkurang.</div><div style="clear:both"></div></div>
+<h3>Apa yang sebaiknya kamu sarankan?</h3>
+<div class="lesson"><div class="emoji">🎣</div><div><b>Manfaat laut</b><p>Laut menyediakan ikan dan hasil laut lain, menjadi jalur transportasi, mendukung perdagangan, serta menawarkan wisata bahari.</p></div></div>
+<div id="m2choices">
+<button class="choice" onclick="branch(2,0)"><span class="letter">A</span><span>Menggunakan cara menangkap ikan yang merusak terumbu karang agar mendapat banyak ikan.</span></button>
+<button class="choice" onclick="branch(2,1)"><span class="letter">B</span><span>Menangkap ikan sesuai aturan dan menjaga habitat tempat ikan hidup.</span></button>
+<button class="choice" onclick="branch(2,2)"><span class="letter">C</span><span>Menangkap semua ikan kecil dan besar tanpa batas.</span></button>
+</div><div id="m2feedback"></div>
+</section>
+
+<section class="card hidden" id="mission3">
+<div class="kicker">Misi 3 • Pantai Ceria</div><h2>🧹 Operasi Selamatkan Pantai!</h2>
+<div class="story"><div class="mascot">🐢</div><div class="bubble">Aduh! Kiko melihat penyu kecil kesulitan berenang karena ada sampah plastik. Pantai yang indah bisa menjadi berbahaya jika kita tidak menjaganya.</div><div style="clear:both"></div></div>
+<h3>Pilih tindakan timmu!</h3>
+<div class="lesson"><div class="emoji">🪸</div><div><b>Ekosistem laut</b><p>Terumbu karang, mangrove, ikan, penyu, dan berbagai biota laut saling berhubungan. Sampah dan tindakan merusak dapat mengganggu keseimbangan ekosistem.</p></div></div>
+<div id="m3choices">
+<button class="choice" onclick="branch(3,0)"><span class="letter">A</span><span>Mengajak warga membersihkan pantai, memilah sampah, dan mengurangi plastik sekali pakai.</span></button>
+<button class="choice" onclick="branch(3,1)"><span class="letter">B</span><span>Mendorong sampah ke tengah laut agar pantai terlihat bersih.</span></button>
+<button class="choice" onclick="branch(3,2)"><span class="letter">C</span><span>Membiarkan sampah karena nanti akan terbawa ombak.</span></button>
+</div><div id="m3feedback"></div>
+</section>
+
+<section class="card hidden" id="activity">
+<div class="kicker">Tantangan kreatif • Pos Kreativitas</div><h2>🎨 Rancang Pulau Impian yang Ramah Laut</h2>
+<p>Bayangkan kamu menjadi ketua desa di sebuah pulau. Tuliskan tiga tindakan yang akan kamu lakukan agar laut tetap sehat dan masyarakat tetap sejahtera.</p>
+<div class="grid"><div><label for="aksi1">1. Untuk menjaga kebersihan laut</label><input id="aksi1" placeholder="Contoh: mengurangi sampah plastik"></div><div><label for="aksi2">2. Untuk membantu masyarakat pesisir</label><input id="aksi2" placeholder="Contoh: mendukung nelayan ramah lingkungan"></div></div>
+<label for="aksi3" style="margin-top:12px">3. Untuk menjaga hewan dan tumbuhan laut</label><input id="aksi3" placeholder="Tuliskan idemu">
+<div style="margin-top:14px"><label for="alasan">Mengapa laut perlu dijaga?</label><textarea id="alasan" rows="3" placeholder="Tuliskan alasanmu dengan bahasamu sendiri..."></textarea></div>
+<button class="btn" onclick="saveActivity()">Simpan ideku 💡</button><p id="activityMsg" class="small muted"></p>
+</section>
+
+<section class="card hidden" id="video">
+<div class="kicker">Jendela pengetahuan</div><h2>🎬 Nonton Yuk, Penjelajah!</h2>
+<p>Amati video tentang Indonesia sebagai negara maritim. Perhatikan hubungan laut dengan kehidupan masyarakat.</p>
+<div class="two-col">
+<div class="story"><div style="font-size:2rem">📺</div><b>Video pembelajaran</b><p class="small">Tautan pencarian video edukasi YouTube tentang Indonesia sebagai negara maritim.</p><a class="btn ghost" href="https://www.youtube.com/results?search_query=Indonesia+sebagai+negara+maritim+untuk+anak+SD" target="_blank" rel="noopener">Cari video di YouTube ↗</a></div>
+<div class="story"><div style="font-size:2rem">📝</div><b>Catatan setelah menonton</b><p class="small">Tuliskan satu hal baru yang kamu pelajari.</p><textarea id="videoNote" rows="4" placeholder="Hal baru yang aku pelajari adalah..."></textarea></div>
+</div><button class="btn" style="margin-top:14px" onclick="done.add('video');updateProgress();go('quiz')">Lanjut ke kuis 🧠</button>
+</section>
+
+<section class="card hidden" id="quiz">
+<div class="kicker">Uji kemampuan • Kuis Kapten</div><h2>🧠 Saatnya Uji Pengetahuan!</h2><p class="muted small">Pilih satu jawaban paling tepat untuk setiap soal. Nilai akan dihitung otomatis.</p>
+<div id="quizArea"></div><button class="btn" onclick="gradeQuiz()">Periksa jawabanku 🚀</button><div id="quizResult"></div>
+</section>
+
+<section class="card hidden" id="reflection">
+<div class="kicker">Jurnal penjelajah</div><h2>💭 Ceritakan Pengalamanmu</h2>
+<label for="ref1">Hal paling menarik yang aku pelajari hari ini adalah...</label><textarea id="ref1" rows="2"></textarea>
+<label for="ref2">Keputusan yang akan aku lakukan untuk menjaga laut adalah...</label><textarea id="ref2" rows="2"></textarea>
+<label for="ref3">Bagian yang masih ingin aku pelajari adalah...</label><textarea id="ref3" rows="2"></textarea>
+<button class="btn" onclick="finishReflection()">Selesaikan petualangan 🌟</button><p id="reflectionMsg" class="small muted"></p>
+</section>
+
+<section class="card hidden" id="certificateCard">
+<div class="certificate">
+<div class="seal">🏅🌊</div><div class="kicker">Sertifikat Penghargaan</div><h2>Penjelajah Nusantara</h2>
+<p>Dengan bangga diberikan kepada</p><h1 id="certName" style="color:#16496d;font-size:2.1rem;margin:8px 0">Nama Penjelajah</h1>
+<p>Telah menyelesaikan E-LKM IPAS Kelas V<br><b>“Indonesia sebagai Negara Maritim”</b></p>
+<p id="certMeta" class="muted"></p><p style="margin-top:25px">Teruslah belajar dan jadilah Pahlawan Bahari! 🐢</p>
+</div>
+<div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" onclick="window.print()">Cetak / Simpan PDF 🖨️</button><button class="btn secondary" onclick="location.reload()">Ulangi petualangan</button></div>
+</section>
+</main>
+<footer>🐬 E-LKM Interaktif IPAS Kelas V • Petualangan Penjelajah Nusantara<br>Belajar, memilih, bertindak, dan menjaga laut Indonesia.</footer>
+<script>
+const ids=['opening','mission1','mission2','mission3','activity','video','quiz','reflection','certificateCard'];
+let done=new Set(),score=0,identity={};
+function go(id){if(id==='mission1')done.add('opening');ids.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});updateProgress();}
+function saveIdentity(){let nama=document.getElementById('nama').value.trim();if(!nama){document.getElementById('identityMsg').textContent='Nama perlu diisi sebelum memulai.';return;}identity={nama,kelas:document.getElementById('kelas').value,absen:document.getElementById('absen').value,sekolah:document.getElementById('sekolah').value};document.getElementById('identityMsg').textContent='Identitas tersimpan di perangkat ini. Selamat berlayar, '+nama+'!';}
+const feedback={
+1:[['Belum tepat. Indonesia bukan hanya terdiri atas daratan. Coba amati kembali peta wilayah Indonesia.','Coba lagi: perhatikan luas perairan dan kegiatan masyarakat di sekitar laut.'],['Tepat sekali! Indonesia memiliki wilayah laut luas dan banyak kegiatan masyarakat berkaitan dengan laut. Kiko memberi ⭐ 10 poin!','Kamu berhasil membuka peta menuju Teluk Nelayan.'],['Belum tepat. Tidak semua penduduk bekerja sebagai nelayan. Ada banyak pekerjaan lain yang berkaitan dengan laut.','Ingat, laut juga mendukung transportasi, perdagangan, dan pariwisata.']],
+2:[['Wah, terumbu karang bisa rusak dan menjadi tempat hidup ikan terganggu. Mari pikirkan cara yang lebih bijak.','Kiko mengajakmu mencoba lagi: pilih cara yang menjaga habitat ikan.'],['Hebat! Menangkap ikan sesuai aturan membantu menjaga ketersediaan ikan dan kelestarian ekosistem. ⭐ 10 poin!','Bu Rani berterima kasih. Kini kita menuju Pantai Ceria!'],['Menangkap ikan tanpa batas dapat membuat jumlah ikan berkurang. Sumber daya laut perlu dimanfaatkan secara bijaksana.','Ayo pilih tindakan yang menjaga ikan tetap lestari.']],
+3:[['Keren! Membersihkan pantai dan mengurangi plastik membantu melindungi penyu serta biota laut. ⭐ 10 poin!','Penyu kecil berenang kembali dengan aman. Kamu berhasil!'],['Sampah yang didorong ke laut tetap mencemari perairan dan dapat termakan hewan laut.','Ayo pilih tindakan yang benar-benar menyelesaikan masalah sampah.'],['Jika dibiarkan, sampah dapat membahayakan hewan dan merusak lingkungan pantai.','Pahlawan Bahari bertindak, bukan hanya menunggu!']]
+};
+function branch(n,opt){let choices=document.querySelectorAll('#m'+n+'choices .choice');choices.forEach((b,i)=>{b.disabled=true;if(i===opt)b.classList.add('selected')});let good=(n===1&&opt===1)||(n===2&&opt===1)||(n===3&&opt===0);if(good)score+=10;done.add('m'+n);let f=feedback[n][opt];let box=document.getElementById('m'+n+'feedback');box.innerHTML='<div class="feedback '+(good?'good':'try')+'"><b>'+(good?'🎉 Pilihan hebat!':'🧭 Yuk, belajar dari pilihanmu!')+'</b><p>'+f[0]+'</p><p>'+f[1]+'</p>'+(good?'<button class="btn" onclick="nextMission('+n+')">Lanjutkan misi ➜</button>':'<button class="btn secondary" onclick="retry('+n+')">Pilih kembali</button>')+'</div>';updateProgress();}
+function retry(n){document.querySelectorAll('#m'+n+'choices .choice').forEach(b=>{b.disabled=false;b.classList.remove('selected')});document.getElementById('m'+n+'feedback').innerHTML='';}
+function nextMission(n){if(n===1)go('mission2');if(n===2)go('mission3');if(n===3)go('activity');}
+function saveActivity(){let vals=['aksi1','aksi2','aksi3','alasan'].map(x=>document.getElementById(x).value.trim());if(vals.some(x=>!x)){document.getElementById('activityMsg').textContent='Lengkapi tiga tindakan dan alasanmu terlebih dahulu.';return;}done.add('activity');document.getElementById('activityMsg').textContent='Ide hebat tersimpan pada halaman ini! Lanjutkan ke video.';updateProgress();setTimeout(()=>go('video'),500);}
+const questions=[
+['Indonesia disebut negara maritim karena ...',['memiliki laut luas dan kehidupan masyarakat berkaitan dengan laut','semua penduduk tinggal di kapal','tidak memiliki wilayah daratan'],0],
+['Salah satu manfaat laut bagi masyarakat adalah ...',['tempat membuang sampah','jalur transportasi dan sumber pangan','menghambat hubungan antarpulau'],1],
+['Contoh pemanfaatan laut yang bijaksana adalah ...',['menangkap ikan dengan bom','mengambil semua terumbu karang','menangkap ikan sesuai aturan'],2],
+['Hutan mangrove bermanfaat untuk ...',['melindungi pantai dan menjadi habitat berbagai makhluk hidup','mengotori air laut','menghalangi semua ikan'],0],
+['Tindakan yang membantu menjaga laut adalah ...',['membuang plastik ke sungai','mengurangi plastik sekali pakai dan menjaga kebersihan pantai','merusak terumbu karang'],1]
+];
+function renderQuiz(){let area=document.getElementById('quizArea');area.innerHTML=questions.map((q,i)=>'<div class="quiz-q"><p>'+ (i+1)+'. '+q[0]+'</p>'+q[1].map((o,j)=>'<label style="font-weight:500;display:flex;gap:8px;align-items:flex-start;margin:8px 0"><input style="width:auto;margin-top:5px" type="radio" name="q'+i+'" value="'+j+'">'+String.fromCharCode(65+j)+'. '+o+'</label>').join('')+'</div>').join('');}
+function gradeQuiz(){let correct=0,answered=0;questions.forEach((q,i)=>{let v=document.querySelector('input[name="q'+i+'"]:checked');if(v){answered++;if(+v.value===q[2])correct++;}});if(answered<questions.length){document.getElementById('quizResult').innerHTML='<div class="feedback try">Kamu baru menjawab '+answered+' dari 5 soal. Lengkapi semua jawaban, ya!</div>';return;}let mark=correct*20;document.getElementById('quizResult').innerHTML='<div class="feedback '+(mark>=60?'good':'try')+'"><b>Nilaimu: '+mark+'/100 🌟</b><p>Jawaban benar: '+correct+' dari 5 soal.</p><p>'+(mark>=80?'Luar biasa! Kamu sudah menjadi Penjelajah Bahari andal.':mark>=60?'Bagus! Baca kembali materi agar semakin paham.':'Tidak apa-apa. Pelajari kembali materi dan coba lagi.')+'</p><button class="btn" onclick="go(&quot;reflection&quot;)">Lanjut ke refleksi ➜</button></div>';done.add('quiz');updateProgress();}
+function finishReflection(){if(!['ref1','ref2','ref3'].every(x=>document.getElementById(x).value.trim())){document.getElementById('reflectionMsg').textContent='Isi ketiga refleksi terlebih dahulu, ya.';return;}done.add('reflection');if(!identity.nama)saveIdentity();document.getElementById('certName').textContent=identity.nama||document.getElementById('nama').value||'Penjelajah Nusantara';document.getElementById('certMeta').textContent=[identity.kelas,identity.sekolah].filter(Boolean).join(' • ')+' • '+new Date().toLocaleDateString('id-ID');document.getElementById('reflectionMsg').textContent='Petualanganmu selesai! Sertifikat sudah siap.';updateProgress();setTimeout(()=>go('certificateCard'),500);}
+function updateProgress(){let total=8;let count=done.size;document.getElementById('progressBar').style.width=(count/total*100)+'%';document.getElementById('progressText').textContent=count+' dari '+total+' aktivitas selesai';}
+renderQuiz();
+</script></body></html>
